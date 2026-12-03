@@ -231,3 +231,88 @@ x  = 00100001
 ```
 
 Resultado: `32`
+
+---
+
+# **Verificando se um Bit está Ligado (Check Bit)**
+
+O operador **AND bit a bit (**`&`**)** permite verificar se um bit específico está ligado ou desligado, sem alterar o valor original.
+
+Para isso, utilizamos uma máscara que possui apenas o bit que desejamos verificar ligado. O AND compara essa máscara com o número original.
+
+- Se o resultado for diferente de zero, o bit está ligado.
+- Se o resultado for zero, o bit está desligado.
+
+## **Exemplo prático**
+
+```
+#include <stdio.h>
+
+/**
+ * 2⁰ =   1  = 00000001
+ * 2¹ =   2  = 00000010
+ * 2² =   4  = 00000100
+ * 2³ =   8  = 00001000
+ * 2⁴ =  16  = 00010000
+ * 2⁵ =  32  = 00100000
+ * 2⁶ =  64  = 01000000
+ * 2⁷ = 128  = 10000000
+ */
+
+int main() {
+    /** Descobrindo se um bit está ligado */
+
+    char x = 0b00100100;
+
+    printf("%d\n", x & 1);
+    printf("%d\n", x & 2);
+    printf("%d\n", x & 4);
+
+    return 0;
+}
+```
+
+### **Entendendo a execução**
+
+Inicialmente, `x` vale `36`. Sua representação binária é:
+
+```
+x = 00100100
+```
+
+Queremos descobrir se os bits correspondentes aos valores `1`, `2` e `4` estão ligados.
+
+**1. Verificando o bit correspondente ao valor 1 (Bit 0):**
+
+```
+x = 00100100
+    00000001
+    --------
+    00000000
+```
+
+Resultado: `0` — o bit está desligado.
+
+**2. Verificando o bit correspondente ao valor 2 (Bit 1):**
+
+```
+x = 00100100
+    00000010
+    --------
+    00000000
+```
+
+Resultado: `0` — o bit está desligado.
+
+**3. Verificando o bit correspondente ao valor 4 (Bit 2):**
+
+```
+x = 00100100
+    00000100
+    --------
+    00000100
+```
+
+Resultado: `4` — o bit está ligado.
+
+Observe que o resultado não precisa ser necessariamente `1`. Ele retorna o próprio valor da posição selecionada pela máscara.
