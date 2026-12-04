@@ -223,6 +223,44 @@ Portanto, não devemos tentar modificar objetos constantes utilizando ponteiros.
 
 ---
 
+## 6. Variável global vs. #define em C
+
+Variável global:
+
+- Possui armazenamento estático (existe durante toda a execução).
+- Ocupa memória e possui endereço.
+- Possui tipo.
+- Pode ter seu valor alterado (se não for `const`).
+- É inicializada antes da execução das funções do programa.
+
+#define:
+
+- É uma diretiva do pré-processador.
+- Faz substituição textual antes da compilação.
+- Não ocupa memória como variável.
+- Não possui endereço nem tipo.
+- Não existe como entidade durante a execução.
+
+### Exemplo visual
+
+c
+
+```c
+#include <stdio.h>
+
+int x = 10;  // Variável global
+#define Y 20 // Macro
+
+int main() {
+    x = 15;  // Podemos alterar x
+
+    printf("%d\n", x); // 15
+    printf("%d\n", Y); // 20
+
+    return 0;
+}
+```
+
 ## Referências
 
 - Kernighan, Brian W.; Ritchie, Dennis M. _The C Programming Language_, 2ª edição.
